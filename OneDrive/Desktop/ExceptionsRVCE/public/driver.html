@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dunder Mifflin | Driver Tracking</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/driver.js"></script>
+</head>
+<body>
+  <section class="driver">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▤</span><span>Dunder Mifflin<small>PAPER COMPANY</small></span></div>
+    <div class="panel">
+      <h1>Driver tracking</h1>
+      <p id="shipment">Checking the tracking link…</p>
+      <p>Start sharing to send your GPS position to Dunder Mifflin operations. Keep this page open during tracking. You can stop sharing at any time.</p>
+      <p id="status" role="status"></p>
+      <div class="detail-actions">
+        <button class="primary" id="start" disabled>Start sharing GPS</button>
+        <button id="stop" disabled>Stop sharing</button>
+        <button id="deliver" disabled>Confirm delivery</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

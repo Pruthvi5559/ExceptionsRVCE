@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dunder Mifflin | Shipment Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">▤</span><span>Dunder Mifflin<small>PAPER COMPANY</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#overview" class="current"><span aria-hidden="true">◫</span> Overview</a>
+      <a href="#shipments"><span aria-hidden="true">▤</span> Shipments</a>
+      <a href="#alerts"><span aria-hidden="true">◇</span> Incidents <b id="nav-count"></b></a>
+    </nav>
+    <div class="sidebar-footer">OPERATIONS<br><strong>Distribution network</strong></div>
+  </aside>
+  <main id="overview">
+    <header class="top"><span>Operations <span class="slash">/</span> Shipment overview</span><span id="connection" class="connection">Connecting</span></header>
+    <div class="content">
+      <section class="heading">
+        <div><h1>Shipment overview</h1><p>Track paper shipments across the Dunder Mifflin distribution network.</p></div>
+        <div class="filters"><button id="reset">Reset demo samples</button><button id="create" class="primary">＋ New shipment</button></div>
+      </section>
+      <p id="notice" role="status" hidden></p>
+      <section class="metrics" id="metrics" aria-label="Shipment counts"></section>
+      <div class="split">
+        <section class="panel map-panel" aria-labelledby="map-heading">
+          <header class="panel-head"><div><h2 id="map-heading">Shipment map</h2><p>Northeast distribution network</p></div><span class="tag">Route schematic</span></header>
+          <div class="map-area">
+            <canvas id="map" role="img" aria-label="Schematic map of shipment locations. Shipment details are also available in the table."></canvas>
+            <div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset map view">↺</button></div>
+          </div>
+          <footer class="legend"><span><i class="blue"></i> Moving</span><span><i class="amber"></i> Delayed or at risk</span><span><i class="red"></i> Signal lost</span><span><i class="branch"></i> Branch</span></footer>
+        </section>
+        <section class="panel alert-panel" id="alerts" aria-labelledby="alert-heading">
+          <header class="panel-head"><div><h2 id="alert-heading">Open incidents</h2><p>Shipments that need attention</p></div><span id="alert-count" class="tag"></span></header>
+          <div id="alert-list"></div>
+        </section>
+      </div>
+      <section class="panel table-panel" id="shipments" aria-labelledby="table-heading">
+        <header class="panel-head table-head"><div><h2 id="table-heading">All shipments</h2><p id="table-count">Loading shipments</p></div>
+          <div class="filters"><input id="search" type="search" aria-label="Search shipments" placeholder="Search shipments…"><select id="filter" aria-label="Filter shipments"><option value="all">All shipments</option><option value="active">Active</option><option value="delivered">Delivered</option><option value="incident">With incidents</option></select></div>
+        </header>
+        <div class="table-scroll"><table><thead><tr><th>Shipment</th><th>Destination</th><th>Status</th><th>Promised delivery</th><th>Tracking</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      </section>
+      <footer class="page-footer">Dunder Mifflin Paper Company <span>Branch Wars · Checkpoint 1</span></footer>
+    </div>
+  </main>
+  <dialog id="new-dialog" aria-labelledby="new-heading">
+    <form id="new-form">
+      <header class="dialog-head"><h2 id="new-heading">New shipment</h2><button type="button" data-close aria-label="Close">×</button></header>
+      <div class="form-grid">
+        <label>Origin<select name="origin" required></select></label>
+        <label>Destination<select name="destination" required></select></label>
+        <label>Product<input name="product" value="A4 Copy Paper" maxlength="80" required></label>
+        <label>Quantity in reams<input name="quantity" type="number" min="1" max="100000" value="100" required></label>
+        <label>Promised delivery<input name="due" type="datetime-local" required></label>
+        <label>Tracking source<select name="mode"><option value="simulated">Simulation</option><option value="phone">Phone GPS</option></select></label>
+      </div>
+      <p class="form-error" role="alert"></p>
+      <footer class="dialog-footer"><button type="button" data-close>Cancel</button><button class="primary" type="submit">Create shipment</button></footer>
+    </form>
+  </dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-heading">
+    <header class="dialog-head"><h2 id="detail-heading">Shipment details</h2><button type="button" data-close aria-label="Close">×</button></header>
+    <div id="detail-body" class="detail-body"></div>
+    <div id="detail-message" role="status"></div>
+    <div id="link-area" hidden><label>Temporary driver link<input id="driver-link" readonly></label><button id="copy-link">Copy link</button></div>
+  </dialog>
+</body>
+</html>
